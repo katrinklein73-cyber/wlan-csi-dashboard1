@@ -90,3 +90,6 @@ VERSION 30 – Live-Wetter-Widget (29.11.2026)
 - Meerestemperatur wird angezeigt, wenn für den ausgewählten Standort Meeresdaten verfügbar sind.
 - Das Widget übernimmt automatisch den gerade in der App ausgewählten Standort und aktualisiert sich zusammen mit den Wetterdaten.
 - Service-Worker-Cache aktualisiert, damit die neue Version geladen wird.
+
+Version 30 – Wetter-Widget Standort-Sofortwechsel:
+Beim Wechsel des aktiven Hauptstandorts zeigt das Wetter-Widget sofort den neuen Ortsnamen und einen Ladehinweis. Nach Eintreffen der passenden Open-Meteo-Daten werden Temperatur, Wetterlage und Zusatzwerte aktualisiert. Überholte, verspätet eintreffende Wetterabfragen eines zuvor ausgewählten Standorts werden ignoriert, damit keine alten Ortswerte in das Widget zurückspringen.

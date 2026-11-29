@@ -76,3 +76,6 @@ Hinweise: Wetter-Welt und Zeitmaschine zeigen Open-Meteo-Modellprognosen, keine 
 
 
 Version 30 – Ortseingabe: Die Wetter-Welt verwendet jetzt eine freie Ortssuche statt einer festen Liste. Beliebige Städte und Orte können eingegeben werden; Enter startet die Suche.
+
+
+Änderung in dieser Ausgabe: Wettertagebuch, Goldene Stunde und Wetter-Welt wurden vollständig aus Oberfläche und Programmcode entfernt. Wetter-Zeitmaschine, persönliche Profile, Wetter-TV, Radar-Link und übrige Funktionen bleiben erhalten.

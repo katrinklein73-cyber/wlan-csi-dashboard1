@@ -73,3 +73,6 @@ VERSION 30 – ERWEITERUNGSPAKET
 - Einstellungen sichern: Export ausgewählter Einstellungen als JSON-Datei.
 - Radarzentrum: externer RainViewer-Link; keine eingebettete interaktive Radaransicht.
 Hinweise: Wetter-Welt und Zeitmaschine zeigen Open-Meteo-Modellprognosen, keine Live-Messungen. Profile steuern die persönliche Auswahl/Ansicht, sie verändern keine Wetterdaten.
+
+
+Version 30 – Ortseingabe: Die Wetter-Welt verwendet jetzt eine freie Ortssuche statt einer festen Liste. Beliebige Städte und Orte können eingegeben werden; Enter startet die Suche.

@@ -109,6 +109,8 @@ body.weather-motion:before{content:"";position:fixed;inset:0;pointer-events:none
  .profile-advice{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);line-height:1.5}
 
 .profile-selector-card .actions{display:flex;flex-wrap:wrap;gap:10px}.profile-selector-card .profile-btn{min-height:46px}.profile-selector-card .profile-btn.active{outline:2px solid var(--gold);box-shadow:0 0 0 2px #35d9ff55}
+
+.weather-widget{background:linear-gradient(135deg,#123b62,#102441 70%);border-color:#3b9cc0;box-shadow:0 10px 28px #0003}.weather-widget-head,.weather-widget-main{display:flex;align-items:center;justify-content:space-between;gap:12px}.weather-widget h2{margin:0 0 5px;color:var(--gold);font-size:14px;letter-spacing:.1em;text-transform:uppercase}.weather-widget-place{font-size:15px;font-weight:800;color:var(--text)}.weather-widget-live{font-size:10px;letter-spacing:.12em;font-weight:900;color:#8df0c2;background:#123d3b;padding:6px 9px;border-radius:20px;white-space:nowrap}.weather-widget-main{padding:12px 0 14px}.weather-widget-temp{font-size:clamp(42px,10vw,62px);line-height:1;font-weight:900;color:var(--text)}.weather-widget-condition{font-size:16px;font-weight:750;margin-top:5px}.weather-widget-feels{font-size:12px;color:var(--muted);margin-top:3px}.weather-widget-icon{font-size:clamp(48px,12vw,70px);filter:drop-shadow(0 5px 8px #0004)}.weather-widget-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.weather-widget-grid>div{background:#071d35;border:1px solid #28618a;border-radius:12px;padding:10px 12px;min-width:0}.weather-widget-grid span{display:block;color:#b8d0e5;font-size:11px;margin-bottom:5px}.weather-widget-grid b{font-size:18px;color:#f3f8ff}.weather-widget-foot{font-size:10px;color:var(--muted);margin-top:11px}@media(min-width:700px){.weather-widget-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -126,6 +128,16 @@ body.weather-motion:before{content:"";position:fixed;inset:0;pointer-events:none
 
 
 <div class="tabhint" id="tabHint">Deine Wetterübersicht auf einen Blick.</div>
+<section data-tab-panel="overview" class="card full weather-widget" id="liveWeatherWidget" aria-label="Wetter-Widget am ausgewählten Standort">
+ <div class="weather-widget-head"><div><h2>🌤️ Dein Wetter auf einen Blick</h2><div class="weather-widget-place" id="widgetPlace">📍 Çolaklı</div></div><span class="weather-widget-live">● LIVE</span></div>
+ <div class="weather-widget-main"><div><div class="weather-widget-temp" id="widgetTemp">—°</div><div class="weather-widget-condition" id="widgetCondition">Wetterdaten werden geladen …</div><div class="weather-widget-feels" id="widgetFeels">Gefühlt —°</div></div><div class="weather-widget-icon" id="widgetIcon">🌤️</div></div>
+ <div class="weather-widget-grid">
+  <div><span>🌡️ Heute</span><b id="widgetRange">—° / —°</b></div><div><span>☔ Regenrisiko</span><b id="widgetRain">—%</b></div>
+  <div><span>💨 Wind</span><b id="widgetWind">— km/h</b></div><div><span>🌊 Meer</span><b id="widgetSea">—</b></div>
+  <div><span>🌅 Sonnenaufgang</span><b id="widgetSunrise">—:—</b></div><div><span>🌇 Sonnenuntergang</span><b id="widgetSunset">—:—</b></div>
+ </div>
+ <div class="weather-widget-foot" id="widgetFoot">Automatisch mit dem ausgewählten Standort verbunden · Open-Meteo</div>
+</section>
 <section data-tab-panel="overview" class="location-pair" aria-label="Wetter an beiden Standorten">
  <article class="location-tile"><div class="tile-top"><span>🇹🇷 Çolaklı</span><span id="tileTimeTR">--:--</span></div><div class="tile-temp" id="tileTempTR">--°</div><div class="tile-condition" id="tileConditionTR">Wetterdaten werden geladen …</div><div class="tile-meta" id="tileMetaTR">Manavgat · Türkei</div><button class="btn tile-select" type="button" id="tileChooseTR">Details zu Çolaklı</button></article>
  <article class="location-tile"><div class="tile-top"><span>🇩🇪 <span id="tileNameDE">Groß-Gerau</span></span><span id="tileTimeDE">--:--</span></div><div class="tile-temp" id="tileTempDE">--°</div><div class="tile-condition" id="tileConditionDE">Wetterdaten werden geladen …</div><div class="tile-meta" id="tileMetaDE">Deutschland</div><button class="btn tile-select" type="button" id="tileChooseDE">Details zum deutschen Ort</button></article>
@@ -311,6 +323,21 @@ function updateAirPollen(a){const c=a?.current||{};$('extraAqi').textContent=val
 async function renderHistory(){const root=$('weatherHistory');if(!root)return;try{const today=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const endDate=new Date(today+'T12:00:00Z');endDate.setUTCDate(endDate.getUTCDate()-1);const startDate=new Date(endDate);startDate.setUTCDate(startDate.getUTCDate()-6);const fmt=d=>d.toISOString().slice(0,10);const url=`https://archive-api.open-meteo.com/v1/archive?latitude=${LAT}&longitude=${LON}&start_date=${fmt(startDate)}&end_date=${fmt(endDate)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=${TZ}`;const data=await getJSON(url);const d=data.daily;if(!d?.time?.length){root.textContent='Für die vergangenen Tage liegen keine Rückblickdaten vor.';return;}const max=Math.max(1,...d.temperature_2m_max.filter(Number.isFinite));root.innerHTML=d.time.map((date,i)=>{const high=d.temperature_2m_max[i],low=d.temperature_2m_min[i],rain=d.precipitation_sum[i];return `<div class="history-row"><b>${dayName(date)}</b><div class="history-track"><i style="width:${Math.max(4,(high||0)/max*100)}%"></i></div><span>${val(low,0)}° / ${val(high,0)}° · ${val(rain,1)} mm</span></div>`}).join('');}catch(e){root.textContent='Der Wetter-Rückblick ist gerade nicht verfügbar. Bitte später erneut versuchen.';}}
 
 function renderForecastAlerts(d,today){const root=$('alertForecast');if(!root)return;const days=d.time.map((date,i)=>({date,i})).filter(x=>x.date>=today).slice(0,7);const items=[];days.forEach(({date,i})=>{const rain=d.precipitation_sum[i],prob=d.precipitation_probability_max[i],gust=d.wind_gusts_10m_max[i],uv=d.uv_index_max[i],code=d.weather_code[i];if(code>=95||gust>=60||rain>=25||uv>=11)items.push({date,text:[code>=95?'Gewittermodell':null,gust>=60?'Böen '+val(gust,0)+' km/h':null,rain>=25?'Regenmenge '+val(rain,1)+' mm':null,uv>=11?'extremer UV-Index':null].filter(Boolean).join(' · '),level:'danger'});else if(prob>=70||rain>=10||gust>=45||uv>=8)items.push({date,text:[prob>=70?'Regen '+val(prob,0)+'%':null,rain>=10?'Niederschlag '+val(rain,1)+' mm':null,gust>=45?'Böen '+val(gust,0)+' km/h':null,uv>=8?'hoher UV-Index':null].filter(Boolean).join(' · '),level:'warn'});});root.innerHTML=items.length?items.map(x=>`<div class="alert-item ${x.level}"><b>${dayName(x.date)}:</b> ${x.text}</div>`).join(''):'<div class="alert-item">Für die nächsten sieben Tage keine erhöhten Modell-Schwellenwerte erkannt.</div>';}
+function renderLiveWeatherWidget(w,m){
+ const c=w?.current||{},d=w?.daily||{},mc=m?.current||{};if(!Number.isFinite(c.temperature_2m))return;
+ const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+ put('widgetPlace','📍 '+(activeLocation?.name||'Ausgewählter Standort'));
+ put('widgetTemp',val(c.temperature_2m,0)+' °C');
+ put('widgetCondition',weatherNames[c.weather_code]||'Wetterlage');
+ put('widgetFeels','Gefühlt '+val(c.apparent_temperature,0)+' °C');
+ put('widgetIcon',icon(c.weather_code,c.is_day));
+ put('widgetRange',val(d.temperature_2m_max?.[0],0)+'° / '+val(d.temperature_2m_min?.[0],0)+'°');
+ put('widgetRain',val(d.precipitation_probability_max?.[0],0)+' %');
+ put('widgetWind',val(c.wind_speed_10m,0)+' km/h');
+ put('widgetSea',activeLocation?.marine&&Number.isFinite(mc.sea_surface_temperature)?val(mc.sea_surface_temperature,1)+' °C':'Für diesen Standort nicht verfügbar');
+ put('widgetSunrise',time(d.sunrise?.[0]));put('widgetSunset',time(d.sunset?.[0]));
+ put('widgetFoot','Automatisch mit '+(activeLocation?.name||'dem ausgewählten Standort')+' verbunden · Open-Meteo-Modell · Zuletzt aktualisiert '+new Date().toLocaleTimeString('de-DE',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}));
+}
 async function load(){
  set("status","Daten werden aktualisiert …");$("refresh").disabled=true;
  const current="temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m";
@@ -321,7 +348,7 @@ async function load(){
  try{
  const airurl=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=european_aqi,us_aqi,pm10,pm2_5,ozone,nitrogen_dioxide&hourly=grass_pollen,birch_pollen,olive_pollen,mugwort_pollen,ragweed_pollen&timezone=${TZ}`;
  const [w,m,airResult]=await Promise.all([getJSON(wurl),murl?getJSON(murl).catch(()=>null):Promise.resolve(null),getJSON(airurl).catch(()=>null)]);const c=w.current,h=w.hourly,d=w.daily,mc=m?.current||{},ac=airResult?.current||{};
- latestWeather=w;latestMarine=m;latestAir=airResult;updateTimeMachine();rememberWeatherEvent(w.current,w.daily);updateExtra(w,m);updateAirPollen(airResult);renderCalendar(d);renderProfileHighlights(document.body.dataset.profile||'home');checkAlarm(w);const code=c.weather_code,t=c.temperature_2m;
+ latestWeather=w;latestMarine=m;latestAir=airResult;renderLiveWeatherWidget(w,m);updateTimeMachine();rememberWeatherEvent(w.current,w.daily);updateExtra(w,m);updateAirPollen(airResult);renderCalendar(d);renderProfileHighlights(document.body.dataset.profile||'home');checkAlarm(w);const code=c.weather_code,t=c.temperature_2m;
  set("temp",val(t)+"°");set("condition",weatherNames[code]||"Wetterlage");set("weatherIcon",icon(code,c.is_day));
  set("feels",val(c.apparent_temperature)+"°C");set("wind",val(c.wind_speed_10m)+" km/h");set("gust",val(c.wind_gusts_10m)+" km/h");set("humidity",val(c.relative_humidity_2m)+"%");set("pressure",val(c.pressure_msl)+" hPa");set("cloud",val(c.cloud_cover)+"%");
  set("winddir",dir(c.wind_direction_10m)+" · "+val(c.wind_direction_10m)+"°");set("rain",val(c.precipitation,1)+" mm");

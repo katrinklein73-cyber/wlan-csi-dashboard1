@@ -83,3 +83,10 @@ Version 30 – Ortseingabe: Die Wetter-Welt verwendet jetzt eine freie Ortssuche
 
 Version 30 – Profil-Übersicht erweitert (29.11.2026)
 Die Profile Strandtag, Zuhause und Weltentdecker aktualisieren direkt die Profilkarte auf der Übersichtsseite. Jede Auswahl zeigt passende Mess-/Modellwerte und einen kontextbezogenen Hinweis. Der Profil-Klick wird nur einmal verarbeitet. Kalender-Klickfix aus der vorherigen Version bleibt enthalten.
+
+VERSION 30 – Live-Wetter-Widget (29.11.2026)
+- Neues kompaktes Wetter-Widget direkt unter der Navigation auf der Übersichtsseite.
+- Zeigt aktuelle Temperatur, Wetterlage, gefühlte Temperatur, Tageshöchst/-tiefstwert, Regenrisiko, Wind sowie Sonnenauf- und -untergang.
+- Meerestemperatur wird angezeigt, wenn für den ausgewählten Standort Meeresdaten verfügbar sind.
+- Das Widget übernimmt automatisch den gerade in der App ausgewählten Standort und aktualisiert sich zusammen mit den Wetterdaten.
+- Service-Worker-Cache aktualisiert, damit die neue Version geladen wird.

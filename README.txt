@@ -79,3 +79,7 @@ Version 30 – Ortseingabe: Die Wetter-Welt verwendet jetzt eine freie Ortssuche
 
 
 Änderung in dieser Ausgabe: Wettertagebuch, Goldene Stunde und Wetter-Welt wurden vollständig aus Oberfläche und Programmcode entfernt. Wetter-Zeitmaschine, persönliche Profile, Wetter-TV, Radar-Link und übrige Funktionen bleiben erhalten.
+
+
+Version 30 – Profil-Übersicht erweitert (29.11.2026)
+Die Profile Strandtag, Zuhause und Weltentdecker aktualisieren direkt die Profilkarte auf der Übersichtsseite. Jede Auswahl zeigt passende Mess-/Modellwerte und einen kontextbezogenen Hinweis. Der Profil-Klick wird nur einmal verarbeitet. Kalender-Klickfix aus der vorherigen Version bleibt enthalten.
